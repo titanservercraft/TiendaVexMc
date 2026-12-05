@@ -38,7 +38,6 @@
       line-height: 1.55;
     }
 
-    /* NAVBAR */
     header {
       position: sticky;
       top: 0;
@@ -106,7 +105,6 @@
       padding: 0 20px;
     }
 
-    /* HEADER BANNER ESTILO VEXMC */
     .store-banner {
       margin-top: 24px;
       position: relative;
@@ -240,7 +238,6 @@
       transform: translateY(-2px);
     }
 
-    /* COMPRA RÁPIDA */
     .quick-buy {
       margin-top: 22px;
       background: rgba(12, 17, 32, 0.92);
@@ -275,7 +272,6 @@
       font-size: 12.5px;
     }
 
-    /* SECCIONES */
     section {
       padding: 42px 0;
     }
@@ -297,7 +293,6 @@
       font-size: 14px;
     }
 
-    /* RANGOS */
     .ranks-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
@@ -339,29 +334,73 @@
       text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       background: rgba(168, 85, 247, 0.16);
       color: #e9d5ff;
     }
 
-    .rank-header {
+    .rank-header-main {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rank-badge-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .vip-icon {
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      box-shadow: 0 0 14px rgba(74, 222, 128, 0.22);
+    }
+
+    .vip-plus-icon {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+    }
+
+    .mvp-icon {
+      background: rgba(192, 132, 252, 0.16);
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      box-shadow: 0 0 14px rgba(192, 132, 252, 0.25);
+    }
+
+    .vex-icon {
+      background: rgba(255, 20, 147, 0.16);
+      border: 1px solid rgba(255, 20, 147, 0.55);
+      box-shadow: 0 0 16px rgba(255, 20, 147, 0.3);
     }
 
     .rank-name {
       font-size: 22px;
       font-weight: 900;
       color: #ffffff;
+      line-height: 1.1;
     }
 
     .rank-price {
       font-size: 21px;
       font-weight: 900;
       color: var(--cyan);
+      line-height: 1;
     }
 
     .rank-card.vex .rank-price {
@@ -435,7 +474,59 @@
       filter: brightness(1.14);
     }
 
-    /* MODOS Y CREADORES */
+    /* SISTEMA DE PAGOS TEBEX */
+    .payments-panel {
+      background: rgba(12, 17, 32, 0.92);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .payments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .payment-group {
+      background: rgba(6, 8, 17, 0.72);
+      border: 1px solid rgba(0, 229, 255, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .payment-group h3 {
+      color: var(--cyan);
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .payment-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pay-pill {
+      display: inline-block;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(232, 121, 249, 0.35);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .payments-disclaimer {
+      color: var(--text-muted);
+      font-size: 12.5px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      padding-top: 14px;
+    }
+
     .modes-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -498,7 +589,6 @@
       color: var(--cyan);
     }
 
-    /* ALLAYS VOLADORES SIN RECUADRO */
     .allay-volador {
       position: fixed;
       top: 0;
@@ -554,13 +644,12 @@
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR -->
   <header>
     <div class="nav-container">
       <a href="#" class="brand">⚔️ VEXMC STORE</a>
       <nav class="nav-links">
         <a href="#rangos">Rangos</a>
-        <a href="#rangos">Mascotas &amp; Más</a>
+        <a href="#pagos">Pagos</a>
         <a href="#modos">Modos &amp; Eventos</a>
         <a href="https://discord.com/invite/SP7z9KWUA5" target="_blank" rel="noopener noreferrer">Discord</a>
         <a href="https://vex-mc.tebex.store/" target="_blank" rel="noopener noreferrer" class="btn-nav-tebex">Ir a Tebex</a>
@@ -569,7 +658,6 @@
   </header>
 
   <main class="container">
-    <!-- HEADER BANNER ESTILO VEXMC -->
     <section class="store-banner">
       <div class="banner-tag">VexMC • Escalera de Rangos &amp; Mascotas</div>
       <h1>VEX MC</h1>
@@ -595,7 +683,6 @@
       </div>
     </section>
 
-    <!-- COMPRA RÁPIDA -->
     <div class="quick-buy">
       <h2>⚡ COMPRA RÁPIDA EN VEXMC</h2>
       <p class="quick-steps">
@@ -606,7 +693,6 @@
       </p>
     </div>
 
-    <!-- RANGOS OFICIALES -->
     <section id="rangos">
       <div class="section-title">
         <h2>Rangos de VexMC</h2>
@@ -618,10 +704,15 @@
         <article class="rank-card vip">
           <div>
             <span class="rank-top-tag">VexMC • Escalón Inicial</span>
-            <div class="rank-header">
-              <h3 class="rank-name">VIP</h3>
+
+            <div class="rank-header-main">
+              <div class="rank-left">
+                <div class="rank-badge-icon vip-icon" aria-hidden="true">💚</div>
+                <h3 class="rank-name">VIP</h3>
+              </div>
               <span class="rank-price">$3.50</span>
             </div>
+
             <p class="rank-summary">Arranca fuerte en VexMC con comodidad, estilo en el chat y tu primer guardaespaldas personal.</p>
 
             <div class="rank-sub">🐾 Mascota Guardaespaldas (/MASCOTA)</div>
@@ -641,7 +732,7 @@
 
           <div>
             <div class="instant-box">Entrega automática al instante al completar tu compra en VexMC.</div>
-            <a href="https://vex-mc.tebex.store/" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar VIP — $3.50</a>
+            <a href="https://vex-mc.tebex.store/package/vexmc-vip" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar VIP — $3.50</a>
           </div>
         </article>
 
@@ -649,10 +740,15 @@
         <article class="rank-card vip-plus">
           <div>
             <span class="rank-top-tag">Incluye Todo VIP + Mejoras</span>
-            <div class="rank-header">
-              <h3 class="rank-name">VIP+</h3>
+
+            <div class="rank-header-main">
+              <div class="rank-left">
+                <div class="rank-badge-icon vip-plus-icon" aria-hidden="true">💎</div>
+                <h3 class="rank-name">VIP+</h3>
+              </div>
               <span class="rank-price">$5.50</span>
             </div>
+
             <p class="rank-summary">Da el siguiente paso con guardaespaldas con set de diamante, más hogares y un kit superior.</p>
 
             <div class="rank-sub">🐾 Mascota Guardaespaldas (/MASCOTA)</div>
@@ -670,7 +766,7 @@
 
           <div>
             <div class="instant-box">Entrega automática al instante al completar tu compra en VexMC.</div>
-            <a href="https://vex-mc.tebex.store/" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar VIP+ — $5.50</a>
+            <a href="https://vex-mc.tebex.store/package/vexmc-vipplus" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar VIP+ — $5.50</a>
           </div>
         </article>
 
@@ -678,10 +774,15 @@
         <article class="rank-card mvp">
           <div>
             <span class="rank-top-tag">★ Favorito de la Comunidad</span>
-            <div class="rank-header">
-              <h3 class="rank-name">MVP</h3>
+
+            <div class="rank-header-main">
+              <div class="rank-left">
+                <div class="rank-badge-icon mvp-icon" aria-hidden="true">🔮</div>
+                <h3 class="rank-name">MVP</h3>
+              </div>
               <span class="rank-price">$7.50</span>
             </div>
+
             <p class="rank-summary">Lleva tu Enderchest a todos lados, desbloquea <code>/kit mvp</code> y comanda criaturas de choque.</p>
 
             <div class="rank-sub">🐾 Mascotas Guardaespaldas (/MASCOTA)</div>
@@ -699,7 +800,7 @@
 
           <div>
             <div class="instant-box">Entrega automática al instante al completar tu compra en VexMC.</div>
-            <a href="https://vex-mc.tebex.store/" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar MVP — $7.50</a>
+            <a href="https://vex-mc.tebex.store/package/vexmc-mvp" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar MVP — $7.50</a>
           </div>
         </article>
 
@@ -707,10 +808,15 @@
         <article class="rank-card vex">
           <div>
             <span class="rank-top-tag">👑 Rango Máximo VexMC</span>
-            <div class="rank-header">
-              <h3 class="rank-name">VEX</h3>
+
+            <div class="rank-header-main">
+              <div class="rank-left">
+                <div class="rank-badge-icon vex-icon" aria-hidden="true">⚡</div>
+                <h3 class="rank-name">VEX</h3>
+              </div>
               <span class="rank-price">$11.50</span>
             </div>
+
             <p class="rank-summary">El poder máximo de VexMC: vuelo, reparación, yunque, control de tiempo, hasta 5 <code>/sethome</code> y todas las mascotas.</p>
 
             <div class="rank-sub">🐾 Arsenal Completo de Mascotas (/MASCOTA)</div>
@@ -729,13 +835,57 @@
 
           <div>
             <div class="instant-box">Entrega automática al instante • ¡Gracias por llevar a VexMC al siguiente nivel!</div>
-            <a href="https://vex-mc.tebex.store/" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar VEX — $11.50</a>
+            <a href="https://vex-mc.tebex.store/package/vexmc-vex" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar VEX — $11.50</a>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- MODOS Y CREADORES -->
+    <!-- SISTEMA DE PAGOS TEBEX -->
+    <section id="pagos">
+      <div class="section-title">
+        <h2>Sistema de Pagos en Tebex</h2>
+        <p>Procesamiento seguro gestionado a través de nuestra tienda oficial de Tebex</p>
+      </div>
+
+      <div class="payments-panel">
+        <div class="payments-grid">
+          <div class="payment-group">
+            <h3>💳 Tarjetas Bancarias</h3>
+            <div class="payment-badges">
+              <span class="pay-pill">Visa</span>
+              <span class="pay-pill">Mastercard</span>
+              <span class="pay-pill">American Express</span>
+              <span class="pay-pill">Crédito y Débito</span>
+            </div>
+          </div>
+
+          <div class="payment-group">
+            <h3>📱 Billeteras y Express</h3>
+            <div class="payment-badges">
+              <span class="pay-pill">PayPal</span>
+              <span class="pay-pill">Apple Pay</span>
+              <span class="pay-pill">Google Pay</span>
+            </div>
+          </div>
+
+          <div class="payment-group">
+            <h3>🌎 Opciones Regionales / Alternativas</h3>
+            <div class="payment-badges">
+              <span class="pay-pill">Paysafecard</span>
+              <span class="pay-pill">Klarna</span>
+              <span class="pay-pill">iDEAL / Sofort</span>
+              <span class="pay-pill">Métodos Locales</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="payments-disclaimer">
+          Nota: Los pagos se procesan directamente en <strong>Tebex</strong>. Las opciones visibles en el checkout pueden variar según el país del jugador, la moneda seleccionada y los métodos activos en tu cuenta de Tebex.
+        </p>
+      </div>
+    </section>
+
     <section id="modos">
       <div class="section-title">
         <h2>Modos de Juego y Comunidad</h2>
@@ -778,7 +928,6 @@
     <p style="margin-top: 6px;">No estamos afiliados con Mojang AB ni Microsoft. Los pagos se procesan mediante Tebex.</p>
   </footer>
 
-  <!-- 3 ALLAYS VOLADORES SIN RECUADRO -->
   <img
     src="https://static2.klipy.com/ii/c3a19a0b747a76e98651f2b9a3cca5ff/ab/b9/y9heSWKd.gif"
     alt="Allay VexMC 1"
