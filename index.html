@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VexMC • Tienda Oficial | tienda.vexmc.site</title>
+  <meta name="description" content="Tienda oficial de VexMC: rangos VIP, VIP+, MVP y VEX para Survival PvP y Eventos. IP: mc.vexmc.site" />
   <style>
     :root {
       --bg-main: #060811;
@@ -32,12 +33,14 @@
         radial-gradient(circle at 20% 12%, rgba(168, 85, 247, 0.25) 0%, transparent 45%),
         radial-gradient(circle at 82% 18%, rgba(0, 229, 255, 0.14) 0%, transparent 45%),
         radial-gradient(circle at 50% 90%, rgba(255, 20, 147, 0.12) 0%, transparent 50%);
+      background-attachment: fixed;
       color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
       line-height: 1.55;
     }
 
+    /* ---------- CABECERA ---------- */
     header {
       position: sticky;
       top: 0;
@@ -67,6 +70,7 @@
       letter-spacing: 1.5px;
       background: linear-gradient(90deg, var(--cyan), #e879f9, var(--pink));
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
       text-decoration: none;
       cursor: pointer;
@@ -75,7 +79,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
@@ -88,84 +92,17 @@
       cursor: pointer;
     }
 
-    .nav-links a:hover {
-      color: var(--cyan);
-    }
+    .nav-links a:hover { color: var(--cyan); }
 
-    /* SELECTOR DE PÁGINAS / MODALIDADES */
-    .mode-switcher-bar {
-      background: rgba(12, 17, 32, 0.95);
-      border-bottom: 1px solid rgba(0, 229, 255, 0.22);
-      padding: 10px 20px;
-    }
-
-    .mode-switcher-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .page-tab {
-      background: rgba(6, 8, 17, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      color: #cbd5e1;
-      font-size: 14px;
+    .nav-links a.nav-cta {
+      color: #ffffff;
+      background: linear-gradient(90deg, #9333ea, var(--pink));
+      padding: 7px 14px;
+      border-radius: 9px;
       font-weight: 800;
-      padding: 10px 22px;
-      border-radius: 10px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: all 0.2s ease;
     }
 
-    .page-tab:hover {
-      border-color: var(--cyan);
-      color: #ffffff;
-      transform: translateY(-1px);
-    }
-
-    .page-tab.active {
-      background: linear-gradient(90deg, rgba(147, 51, 234, 0.35), rgba(0, 229, 255, 0.22));
-      border-color: var(--cyan);
-      color: #ffffff;
-      box-shadow: 0 0 18px rgba(0, 229, 255, 0.25);
-    }
-
-    .page-tab.active-skyblock {
-      background: linear-gradient(90deg, rgba(14, 165, 233, 0.35), rgba(168, 85, 247, 0.28));
-      border-color: #38bdf8;
-      color: #ffffff;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
-    }
-
-    .tab-badge {
-      background: rgba(0, 229, 255, 0.18);
-      color: var(--cyan);
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .page-view {
-      display: none;
-      animation: fadePage 0.28s ease;
-    }
-
-    .page-view.active {
-      display: block;
-    }
-
-    @keyframes fadePage {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .nav-links a.nav-cta:hover { color: #ffffff; filter: brightness(1.12); }
 
     .container {
       max-width: 1180px;
@@ -173,6 +110,7 @@
       padding: 0 20px;
     }
 
+    /* ---------- HERO ---------- */
     .store-banner {
       margin-top: 24px;
       position: relative;
@@ -182,14 +120,19 @@
       box-shadow: 0 0 36px rgba(147, 51, 234, 0.25);
       background:
         linear-gradient(115deg, rgba(12, 8, 26, 0.96) 0%, rgba(28, 13, 56, 0.86) 55%, rgba(0, 229, 255, 0.12) 100%);
-      padding: 40px 32px;
+      padding: 44px 34px 36px;
     }
 
-    .store-banner.skyblock-theme {
-      border-color: rgba(56, 189, 248, 0.55);
-      box-shadow: 0 0 36px rgba(14, 165, 233, 0.22);
-      background:
-        linear-gradient(115deg, rgba(8, 16, 34, 0.96) 0%, rgba(16, 38, 72, 0.88) 55%, rgba(168, 85, 247, 0.16) 100%);
+    .store-banner::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.2), transparent 65%);
+      pointer-events: none;
     }
 
     .banner-tag {
@@ -207,18 +150,25 @@
     }
 
     .store-banner h1 {
-      font-size: clamp(30px, 4.5vw, 44px);
+      font-size: clamp(30px, 4.8vw, 48px);
       font-weight: 900;
       color: #ffffff;
       margin-bottom: 10px;
       letter-spacing: 1px;
     }
 
+    .store-banner h1 span {
+      background: linear-gradient(90deg, var(--cyan), #e879f9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
     .banner-lead {
-      max-width: 720px;
+      max-width: 740px;
       color: #e2e8f0;
-      font-size: 15px;
-      margin-bottom: 16px;
+      font-size: 15.5px;
+      margin-bottom: 18px;
     }
 
     .banner-meta {
@@ -246,11 +196,7 @@
       box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
     }
 
-    .ip-text {
-      font-weight: 800;
-      font-size: 14px;
-      color: #ffffff;
-    }
+    .ip-text { font-weight: 800; font-size: 14px; color: #ffffff; }
 
     .ip-tag {
       background: rgba(0, 229, 255, 0.18);
@@ -271,11 +217,7 @@
       border-radius: 10px;
     }
 
-    .banner-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+    .banner-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     .btn-primary {
       display: inline-block;
@@ -292,10 +234,7 @@
       border: none;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.1);
-    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.1); }
 
     .btn-secondary {
       display: inline-block;
@@ -311,10 +250,30 @@
       cursor: pointer;
     }
 
-    .btn-secondary:hover {
-      background: rgba(0, 229, 255, 0.12);
-      transform: translateY(-2px);
+    .btn-secondary:hover { background: rgba(0, 229, 255, 0.12); transform: translateY(-2px); }
+
+    .hero-stats {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
     }
+
+    .hero-stat {
+      background: rgba(6, 8, 17, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+
+    .hero-stat span { font-size: 12.5px; color: var(--text-muted); }
 
     .quick-buy {
       margin-top: 22px;
@@ -332,47 +291,25 @@
       margin-bottom: 6px;
     }
 
-    .quick-steps {
-      color: #e2e8f0;
-      font-size: 14px;
-      margin-bottom: 6px;
-    }
+    .quick-steps { color: #e2e8f0; font-size: 14px; margin-bottom: 6px; }
+    .quick-note { color: var(--text-muted); font-size: 12.5px; }
 
-    .quick-steps code {
+    section { padding: 40px 0; scroll-margin-top: 90px; }
+
+    .section-title { text-align: center; margin-bottom: 28px; }
+    .section-title h2 { font-size: 28px; font-weight: 900; color: #ffffff; margin-bottom: 6px; }
+    .section-title p { color: var(--text-muted); font-size: 14px; max-width: 700px; margin: 0 auto; }
+
+    code {
       background: rgba(0, 229, 255, 0.12);
       color: var(--cyan);
       padding: 1px 6px;
       border-radius: 5px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 0.92em;
     }
 
-    .quick-note {
-      color: var(--text-muted);
-      font-size: 12.5px;
-    }
-
-    section {
-      padding: 40px 0;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .section-title h2 {
-      font-size: 28px;
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .section-title p {
-      color: var(--text-muted);
-      font-size: 14px;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
+    /* ---------- RANGOS ---------- */
     .ranks-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
@@ -429,11 +366,7 @@
       border-bottom: 1px solid rgba(148, 163, 184, 0.14);
     }
 
-    .rank-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .rank-left { display: flex; align-items: center; gap: 12px; }
 
     .rank-badge-icon {
       width: 46px;
@@ -445,53 +378,16 @@
       flex-shrink: 0;
     }
 
-    .vip-icon {
-      background: rgba(74, 222, 128, 0.14);
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      box-shadow: 0 0 14px rgba(74, 222, 128, 0.22);
-    }
+    .vip-icon { background: rgba(74, 222, 128, 0.14); border: 1px solid rgba(74, 222, 128, 0.45); box-shadow: 0 0 14px rgba(74, 222, 128, 0.22); }
+    .vip-plus-icon { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45); box-shadow: 0 0 14px rgba(56, 189, 248, 0.22); }
+    .mvp-icon { background: rgba(192, 132, 252, 0.16); border: 1px solid rgba(192, 132, 252, 0.5); box-shadow: 0 0 14px rgba(192, 132, 252, 0.25); }
+    .vex-icon { background: rgba(255, 20, 147, 0.16); border: 1px solid rgba(255, 20, 147, 0.55); box-shadow: 0 0 16px rgba(255, 20, 147, 0.3); }
 
-    .vip-plus-icon {
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
-    }
+    .rank-name { font-size: 22px; font-weight: 900; color: #ffffff; line-height: 1.1; }
+    .rank-price { font-size: 21px; font-weight: 900; color: var(--cyan); line-height: 1; }
+    .rank-card.vex .rank-price { color: #f472b6; }
 
-    .mvp-icon {
-      background: rgba(192, 132, 252, 0.16);
-      border: 1px solid rgba(192, 132, 252, 0.5);
-      box-shadow: 0 0 14px rgba(192, 132, 252, 0.25);
-    }
-
-    .vex-icon {
-      background: rgba(255, 20, 147, 0.16);
-      border: 1px solid rgba(255, 20, 147, 0.55);
-      box-shadow: 0 0 16px rgba(255, 20, 147, 0.3);
-    }
-
-    .rank-name {
-      font-size: 22px;
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1.1;
-    }
-
-    .rank-price {
-      font-size: 21px;
-      font-weight: 900;
-      color: var(--cyan);
-      line-height: 1;
-    }
-
-    .rank-card.vex .rank-price {
-      color: #f472b6;
-    }
-
-    .rank-summary {
-      font-size: 13.5px;
-      color: #cbd5e1;
-      margin-bottom: 14px;
-    }
+    .rank-summary { font-size: 13.5px; color: #cbd5e1; margin-bottom: 14px; }
 
     .rank-sub {
       font-size: 11.5px;
@@ -502,18 +398,9 @@
       margin: 12px 0 6px;
     }
 
-    .rank-card ul {
-      list-style: none;
-      font-size: 13.5px;
-      color: #e2e8f0;
-      margin-bottom: 16px;
-    }
+    .rank-card ul { list-style: none; font-size: 13.5px; color: #e2e8f0; margin-bottom: 16px; }
 
-    .rank-card ul li {
-      margin-bottom: 6px;
-      padding-left: 18px;
-      position: relative;
-    }
+    .rank-card ul li { margin-bottom: 6px; padding-left: 18px; position: relative; }
 
     .rank-card ul li::before {
       content: "✓";
@@ -523,12 +410,17 @@
       font-weight: 900;
     }
 
-    .rank-card ul li code {
-      background: rgba(0, 229, 255, 0.12);
-      color: var(--cyan);
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-size: 12.5px;
+    .size-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+
+    .size-chip {
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      color: #fde68a;
     }
 
     .instant-box {
@@ -541,9 +433,7 @@
       margin-bottom: 16px;
     }
 
-    .rank-card.vex .instant-box {
-      border-left-color: var(--pink);
-    }
+    .rank-card.vex .instant-box { border-left-color: var(--pink); }
 
     .buy-btn {
       display: block;
@@ -558,11 +448,158 @@
       transition: filter 0.2s;
     }
 
-    .buy-btn:hover {
-      filter: brightness(1.14);
+    .buy-btn:hover { filter: brightness(1.14); }
+
+    /* ---------- COMPARATIVA ---------- */
+    .compare-wrap {
+      overflow-x: auto;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 14px;
+      background: rgba(12, 17, 32, 0.92);
     }
 
-    /* SECCIÓN DE ESENCIAS Y PICOS EXCLUSIVOS */
+    table.compare { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 13.5px; }
+
+    table.compare th, table.compare td {
+      padding: 11px 14px;
+      text-align: center;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    table.compare th:first-child, table.compare td:first-child {
+      text-align: left;
+      color: #cbd5e1;
+      font-weight: 700;
+    }
+
+    table.compare thead th { font-size: 14px; font-weight: 900; color: #ffffff; background: rgba(168, 85, 247, 0.12); }
+    table.compare thead th.c-vip { color: var(--green); }
+    table.compare thead th.c-vipp { color: #38bdf8; }
+    table.compare thead th.c-mvp { color: #c084fc; }
+    table.compare thead th.c-vex { color: #f472b6; }
+    table.compare tr:last-child td { border-bottom: none; }
+    table.compare td.yes { color: var(--green); font-weight: 900; }
+    table.compare td.no { color: #475569; }
+
+    /* ---------- TAMAÑO ---------- */
+    .size-showcase {
+      background: linear-gradient(145deg, rgba(12, 17, 32, 0.96), rgba(18, 12, 48, 0.9));
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 18px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.1);
+    }
+
+    .size-stage {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: clamp(14px, 4vw, 46px);
+      min-height: 330px;
+      padding: 10px 0 0;
+      overflow-x: auto;
+    }
+
+    .size-item { display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; }
+
+    .fig {
+      height: calc(var(--h) * 150px);
+      aspect-ratio: 1 / 2;
+      filter: drop-shadow(0 0 12px var(--acc));
+      transition: transform 0.25s;
+    }
+
+    .size-item:hover .fig { transform: translateY(-6px) scale(1.04); }
+
+    .size-pad {
+      width: 96px;
+      height: 14px;
+      border-radius: 50%;
+      margin-top: 2px;
+      border: 2px solid var(--acc);
+      background: rgba(6, 8, 17, 0.9);
+      box-shadow: 0 0 16px var(--acc);
+    }
+
+    .size-cmd {
+      margin-top: 10px;
+      font-family: Consolas, 'Courier New', monospace;
+      font-weight: 800;
+      font-size: 15px;
+      color: #ffffff;
+      text-shadow: 0 0 10px var(--acc);
+    }
+
+    .size-scale { font-size: 12px; color: var(--text-muted); }
+
+    .size-rules {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .size-rule {
+      background: rgba(6, 8, 17, 0.7);
+      border: 1px solid rgba(0, 229, 255, 0.22);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .size-rule b { display: block; color: var(--cyan); margin-bottom: 4px; font-size: 14px; }
+
+    /* ---------- MASCOTAS ---------- */
+    .pets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .pet-tier-card {
+      background: rgba(12, 17, 32, 0.92);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .pet-tier-card.vex-pets { border-color: rgba(255, 20, 147, 0.55); box-shadow: 0 0 22px rgba(255, 20, 147, 0.14); }
+
+    .pet-tier-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .pet-tier-top h3 { font-size: 17px; font-weight: 900; color: #ffffff; }
+
+    .pet-limit-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.16);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+    }
+
+    .pet-tier-card.vex-pets .pet-limit-pill {
+      background: rgba(255, 20, 147, 0.18);
+      color: #f472b6;
+      border-color: rgba(255, 20, 147, 0.45);
+    }
+
+    .pet-tier-card p { font-size: 13px; color: #cbd5e1; }
+
+    .pet-list-badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+
+    .pet-pill {
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(168, 85, 247, 0.38);
+      color: #f3e8ff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+    }
+
+    /* ---------- ESENCIAS ---------- */
     .essences-showcase {
       background: linear-gradient(145deg, rgba(12, 17, 32, 0.96), rgba(28, 12, 48, 0.9));
       border: 1px solid rgba(168, 85, 247, 0.45);
@@ -582,18 +619,8 @@
       border-bottom: 1px solid rgba(148, 163, 184, 0.16);
     }
 
-    .essences-intro h3 {
-      font-size: 20px;
-      font-weight: 900;
-      color: #f0abfc;
-      margin-bottom: 4px;
-    }
-
-    .essences-intro p {
-      font-size: 13.5px;
-      color: #cbd5e1;
-      max-width: 720px;
-    }
+    .essences-intro h3 { font-size: 20px; font-weight: 900; color: #f0abfc; margin-bottom: 4px; }
+    .essences-intro p { font-size: 13.5px; color: #cbd5e1; max-width: 720px; }
 
     .essence-badge-cmd {
       background: rgba(0, 229, 255, 0.12);
@@ -622,28 +649,14 @@
       transition: transform 0.2s, border-color 0.2s;
     }
 
-    .pick-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--cyan);
-    }
+    .pick-card:hover { transform: translateY(-3px); border-color: var(--cyan); }
 
     .pick-card.spawner-pick { border-top: 3px solid #e879f9; }
     .pick-card.drill-pick { border-top: 3px solid var(--cyan); }
     .pick-card.void-pick { border-top: 3px solid #a855f7; }
 
-    .pick-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .pick-title {
-      font-size: 17px;
-      font-weight: 900;
-      color: #ffffff;
-    }
+    .pick-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .pick-title { font-size: 17px; font-weight: 900; color: #ffffff; }
 
     .pick-tag {
       font-size: 11px;
@@ -655,23 +668,9 @@
       border: 1px solid rgba(250, 204, 21, 0.4);
     }
 
-    .pick-desc {
-      font-size: 13px;
-      color: #cbd5e1;
-      margin-bottom: 12px;
-    }
-
-    .pick-stats {
-      list-style: none;
-      font-size: 13px;
-      color: #e2e8f0;
-    }
-
-    .pick-stats li {
-      padding-left: 16px;
-      position: relative;
-      margin-bottom: 5px;
-    }
+    .pick-desc { font-size: 13px; color: #cbd5e1; margin-bottom: 12px; }
+    .pick-stats { list-style: none; font-size: 13px; color: #e2e8f0; }
+    .pick-stats li { padding-left: 16px; position: relative; margin-bottom: 5px; }
 
     .pick-stats li::before {
       content: "✦";
@@ -681,186 +680,26 @@
       font-size: 12px;
     }
 
-    /* SECCIÓN MASCOTAS */
-    .pets-grid {
+    /* ---------- ECOSISTEMA ---------- */
+    .modes-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 18px;
     }
 
-    .pet-tier-card {
-      background: rgba(12, 17, 32, 0.92);
+    .mode-box {
+      background: rgba(12, 17, 32, 0.88);
       border: 1px solid rgba(0, 229, 255, 0.25);
       border-radius: 14px;
       padding: 20px;
+      transition: transform 0.2s, border-color 0.2s;
     }
 
-    .pet-tier-card.vex-pets {
-      border-color: rgba(255, 20, 147, 0.55);
-      box-shadow: 0 0 22px rgba(255, 20, 147, 0.14);
-    }
+    .mode-box:hover { transform: translateY(-3px); border-color: var(--purple); }
+    .mode-box h3 { color: var(--cyan); font-size: 18px; margin-bottom: 8px; }
+    .mode-box p { color: #cbd5e1; font-size: 14px; }
 
-    .pet-tier-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .pet-tier-top h3 {
-      font-size: 17px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .pet-limit-pill {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(0, 229, 255, 0.16);
-      color: var(--cyan);
-      border: 1px solid rgba(0, 229, 255, 0.35);
-    }
-
-    .pet-tier-card.vex-pets .pet-limit-pill {
-      background: rgba(255, 20, 147, 0.18);
-      color: #f472b6;
-      border-color: rgba(255, 20, 147, 0.45);
-    }
-
-    .pet-list-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 10px;
-    }
-
-    .pet-pill {
-      background: rgba(168, 85, 247, 0.16);
-      border: 1px solid rgba(168, 85, 247, 0.38);
-      color: #f3e8ff;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 7px;
-    }
-
-    /* CRATES SKYBLOCK (SEGUNDA PÁGINA) */
-    .crates-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
-    }
-
-    .crate-card {
-      background: var(--bg-card);
-      border-radius: 16px;
-      padding: 24px;
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .crate-card:hover {
-      transform: translateY(-4px);
-      background: var(--bg-card-hover);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-    }
-
-    .crate-card.voto { border-top: 4px solid var(--green); }
-    .crate-card.mitica { border-top: 4px solid var(--gold); }
-    .crate-card.vex-crate {
-      border: 1px solid rgba(255, 20, 147, 0.6);
-      border-top: 4px solid var(--pink);
-      box-shadow: 0 0 26px rgba(255, 20, 147, 0.16);
-    }
-
-    .crate-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-    }
-
-    .crate-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .crate-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 24px;
-      background: rgba(250, 204, 21, 0.14);
-      border: 1px solid rgba(250, 204, 21, 0.45);
-    }
-
-    .crate-card.voto .crate-icon {
-      background: rgba(74, 222, 128, 0.14);
-      border-color: rgba(74, 222, 128, 0.45);
-    }
-
-    .crate-card.vex-crate .crate-icon {
-      background: rgba(255, 20, 147, 0.16);
-      border-color: rgba(255, 20, 147, 0.5);
-    }
-
-    .crate-name {
-      font-size: 21px;
-      font-weight: 900;
-      color: #ffffff;
-    }
-
-    .crate-subtag {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .crate-price {
-      font-size: 20px;
-      font-weight: 900;
-      color: var(--cyan);
-    }
-
-    .crate-card.mitica .crate-price {
-      color: var(--gold);
-    }
-
-    .crate-card.vex-crate .crate-price {
-      color: #f472b6;
-    }
-
-    .crate-rewards {
-      list-style: none;
-      font-size: 13.5px;
-      color: #e2e8f0;
-      margin: 12px 0 18px;
-    }
-
-    .crate-rewards li {
-      margin-bottom: 7px;
-      padding-left: 18px;
-      position: relative;
-    }
-
-    .crate-rewards li::before {
-      content: "🎁";
-      position: absolute;
-      left: 0;
-      font-size: 12px;
-    }
-
-    /* MÉTODOS DE PAGO */
+    /* ---------- PAGOS ---------- */
     .payments-panel {
       background: rgba(12, 17, 32, 0.92);
       border: 1px solid rgba(168, 85, 247, 0.4);
@@ -882,18 +721,8 @@
       padding: 16px;
     }
 
-    .payment-group h3 {
-      color: var(--cyan);
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .payment-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .payment-group h3 { color: var(--cyan); font-size: 15px; font-weight: 800; margin-bottom: 10px; }
+    .payment-badges { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .pay-pill {
       display: inline-block;
@@ -916,9 +745,7 @@
       font-size: 13.5px;
     }
 
-    .mexico-transfer-box strong {
-      color: var(--cyan);
-    }
+    .mexico-transfer-box strong { color: var(--cyan); }
 
     .payments-disclaimer {
       color: var(--text-muted);
@@ -927,32 +754,8 @@
       padding-top: 14px;
     }
 
-    .modes-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-
-    .mode-box {
-      background: rgba(12, 17, 32, 0.88);
-      border: 1px solid rgba(0, 229, 255, 0.25);
-      border-radius: 14px;
-      padding: 20px;
-    }
-
-    .mode-box h3 {
-      color: var(--cyan);
-      font-size: 18px;
-      margin-bottom: 8px;
-    }
-
-    .mode-box p {
-      color: #cbd5e1;
-      font-size: 14px;
-    }
-
     .creator-banner {
+      margin-top: 8px;
       background: linear-gradient(120deg, rgba(147, 51, 234, 0.22) 0%, rgba(0, 229, 255, 0.14) 100%);
       border: 1px solid rgba(232, 121, 249, 0.45);
       border-radius: 16px;
@@ -964,17 +767,8 @@
       gap: 16px;
     }
 
-    .creator-banner h3 {
-      color: #f0abfc;
-      font-size: 19px;
-      margin-bottom: 4px;
-    }
-
-    .creator-banner p {
-      color: #e2e8f0;
-      font-size: 14px;
-      max-width: 640px;
-    }
+    .creator-banner h3 { color: #f0abfc; font-size: 19px; margin-bottom: 4px; }
+    .creator-banner p { color: #e2e8f0; font-size: 14px; max-width: 640px; }
 
     footer {
       border-top: 1px solid rgba(168, 85, 247, 0.25);
@@ -985,10 +779,13 @@
       font-size: 13px;
     }
 
-    footer strong {
-      color: var(--cyan);
-    }
+    footer strong { color: var(--cyan); }
 
+    /* ---------- REVELAR AL HACER SCROLL ---------- */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ---------- ALLAYS VOLADORES (se conservan) ---------- */
     .allay-volador {
       position: fixed;
       top: 0;
@@ -1003,20 +800,9 @@
       mix-blend-mode: screen;
     }
 
-    .allay-1 {
-      width: 125px;
-      animation: volarAllayUno 18s ease-in-out infinite;
-    }
-
-    .allay-2 {
-      width: 105px;
-      animation: volarAllayDos 22s ease-in-out infinite;
-    }
-
-    .allay-3 {
-      width: 90px;
-      animation: volarAllayTres 15s ease-in-out infinite;
-    }
+    .allay-1 { width: 125px; animation: volarAllayUno 18s ease-in-out infinite; }
+    .allay-2 { width: 105px; animation: volarAllayDos 22s ease-in-out infinite; }
+    .allay-3 { width: 90px; animation: volarAllayTres 15s ease-in-out infinite; }
 
     @keyframes volarAllayUno {
       0% { transform: translate(6vw, 14vh) rotate(-6deg); }
@@ -1040,549 +826,521 @@
       66% { transform: translate(18vw, 48vh) rotate(-6deg); }
       100% { transform: translate(42vw, 12vh) rotate(-4deg); }
     }
+
+    @media (max-width: 640px) {
+      .store-banner { padding: 30px 20px 26px; }
+      .nav-links { gap: 12px; }
+      .size-stage { justify-content: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
 
+  <!-- Personaje de bloques reutilizable para la sección de tamaños -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="blocky" viewBox="0 0 16 32">
+        <rect x="4" y="0" width="8" height="8" style="fill:#221c3e"/>
+        <rect x="4" y="0" width="8" height="1.6" style="fill:var(--acc)"/>
+        <rect x="5.2" y="3.6" width="2" height="1.6" style="fill:var(--acc)"/>
+        <rect x="8.8" y="3.6" width="2" height="1.6" style="fill:var(--acc)"/>
+        <rect x="4" y="8" width="8" height="12" style="fill:var(--body)"/>
+        <rect x="4" y="12" width="8" height="1.4" style="fill:var(--acc)"/>
+        <rect x="0" y="8" width="4" height="12" style="fill:var(--body);opacity:.7"/>
+        <rect x="12" y="8" width="4" height="12" style="fill:var(--body);opacity:.7"/>
+        <rect x="4" y="20" width="4" height="12" style="fill:var(--body);opacity:.65"/>
+        <rect x="8" y="20" width="4" height="12" style="fill:var(--body);opacity:.85"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <header>
     <div class="nav-container">
-      <a onclick="cambiarPagina('survival')" class="brand">⚔️ VEXMC STORE</a>
-      <nav class="nav-links" id="nav-survival-links">
-        <a onclick="irASeccion('survival', 'rangos')">Rangos</a>
-        <a onclick="irASeccion('survival', 'mascotas')">Mascotas</a>
-        <a onclick="irASeccion('survival', 'esencias')">Esencias</a>
-        <a onclick="cambiarPagina('skyblock')">🏝️ SkyBlock</a>
-        <a href="https://discord.com/invite/SP7z9KWUA5" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a onclick="irASeccion('inicio')" class="brand">⚔️ VEXMC STORE</a>
+      <nav class="nav-links">
+        <a onclick="irASeccion('rangos')">Rangos</a>
+        <a onclick="irASeccion('comparativa')">Comparativa</a>
+        <a onclick="irASeccion('tamano')">Tamaño</a>
+        <a onclick="irASeccion('mascotas')">Mascotas</a>
+        <a onclick="irASeccion('esencias')">Esencias</a>
+        <a href="https://discord.com/invite/SP7z9KWUA5" target="_blank" rel="noopener noreferrer" class="nav-cta">Discord</a>
       </nav>
-    </div>
-
-    <div class="mode-switcher-bar">
-      <div class="mode-switcher-inner">
-        <button class="page-tab active" id="tab-survival" onclick="cambiarPagina('survival')">
-          ⚔️ Survival PvP &amp; Eventos <span class="tab-badge">Rangos • Mascotas • Esencias</span>
-        </button>
-        <button class="page-tab" id="tab-skyblock" onclick="cambiarPagina('skyblock')">
-          🏝️ SkyBlock <span class="tab-badge">3 Crates</span>
-        </button>
-      </div>
     </div>
   </header>
 
-  <!-- =========================================================
-       PÁGINA 1: SURVIVAL PVP & EVENTOS
-       ========================================================= -->
-  <div id="page-survival" class="page-view active">
-    <main class="container">
-      <section class="store-banner">
-        <div class="banner-tag">VexMC • Survival PvP &amp; Zona de Eventos</div>
-        <h1>VEX MC • SURVIVAL PVP</h1>
-        <p class="banner-lead">
-          ¡Domina Survival PvP y la Zona de Eventos! Consigue tu rango para desbloquear <strong>/fly</strong>, <strong>/repair</strong>, hasta <strong>10 mascotas</strong>, hasta <strong>150 tiendas sin impuestos</strong> y picos forjados con <strong>Esencias</strong>.
-        </p>
+  <main class="container" id="inicio">
 
-        <div class="banner-meta">
-          <div class="ip-box" onclick="copiarIP('ip-status-1')" title="Haz clic para copiar la IP">
-            <span class="ip-text">IP: mc.vexmc.site</span>
-            <span class="ip-tag" id="ip-status-1">COPIAR IP</span>
-          </div>
-          <div class="port-pill">Puerto Bedrock: <strong>26383</strong></div>
+    <!-- HERO -->
+    <section class="store-banner" style="padding-top:44px;">
+      <div class="banner-tag">VexMC • Survival PvP &amp; Zona de Eventos</div>
+      <h1>VEX MC • <span>SURVIVAL PVP</span></h1>
+      <p class="banner-lead">
+        ¡Domina Survival PvP y la Zona de Eventos! Consigue tu rango para desbloquear <strong>/fly</strong>, <strong>/repair</strong>, <strong>mascotas</strong>, hasta <strong>150 tiendas sin impuestos</strong> en el mundo de eventos, picos forjados con <strong>Esencias</strong> y ahora también <strong>cambiar de tamaño</strong>: desde un mini explorador hasta un gigante.
+      </p>
+
+      <div class="banner-meta">
+        <div class="ip-box" onclick="copiarIP('ip-status-1')" title="Haz clic para copiar la IP">
+          <span class="ip-text">IP: mc.vexmc.site</span>
+          <span class="ip-tag" id="ip-status-1">COPIAR IP</span>
         </div>
-
-        <div class="banner-actions">
-          <button class="btn-secondary" onclick="cambiarPagina('skyblock')">
-            🏝️ Ver Tienda de SkyBlock (Crates)
-          </button>
-        </div>
-      </section>
-
-      <div class="quick-buy">
-        <h2>⚡ COMPRA RÁPIDA EN VEXMC</h2>
-        <p class="quick-steps">
-          1. Selecciona el rango o paquete que deseas y escribe tu nick exacto. • 2. Completa tu pago de forma segura. • 3. Tus ventajas y tiendas se activan al instante.
-        </p>
-        <p class="quick-note">
-          ¿Dudas con tu entrega o quieres pagar por transferencia en México? Abre ticket en nuestro Discord.
-        </p>
+        <div class="port-pill">Puerto Bedrock: <strong>26383</strong></div>
       </div>
 
-      <!-- RANGOS VIP A VEX -->
-      <section id="rangos">
-        <div class="section-title">
-          <h2>Rangos de Survival PvP</h2>
-          <p>Ventajas completas en Survival PvP, Zona de Tiendas, Mascotas y sistema de Esencias</p>
-        </div>
-
-        <div class="ranks-grid">
-          <!-- VIP -->
-          <article class="rank-card vip">
-            <div>
-              <span class="rank-top-tag">VexMC • Escalón Inicial</span>
-
-              <div class="rank-header-main">
-                <div class="rank-left">
-                  <div class="rank-badge-icon vip-icon" aria-hidden="true">💚</div>
-                  <h3 class="rank-name">VIP</h3>
-                </div>
-                <span class="rank-price">$3.50</span>
-              </div>
-
-              <p class="rank-summary">Arranca con ventaja en Survival PvP, hasta 2 mascotas y el doble de tiendas.</p>
-
-              <div class="rank-sub">🐾 Mascotas</div>
-              <ul>
-                <li>Desbloquea hasta <strong>2 mascotas</strong> en el servidor y personaliza su nombre con colores usando códigos <code>&amp;</code>.</li>
-              </ul>
-
-              <div class="rank-sub">🏪 Tiendas &amp; Economía</div>
-              <ul>
-                <li>Hasta <strong>50 tiendas</strong> en la Zona Comercial (el doble que un jugador base) con <strong>0% impuestos</strong>.</li>
-              </ul>
-
-              <div class="rank-sub">⚡ Comandos y Ventajas VIP</div>
-              <ul>
-                <li>Acceso prioritario con el servidor lleno.</li>
-                <li>Kit exclusivo <code>/kit vip</code> y hasta <strong>2</strong> <code>/sethome</code>.</li>
-                <li><code>/back</code> al morir, <code>/hat</code>, <code>/workbench</code> y <code>/warp</code> sin espera.</li>
-                <li>Escribe con colores y formatos (<code>&amp;</code>) en chat y carteles.</li>
-              </ul>
-            </div>
-
-            <div>
-              <div class="instant-box">Entrega automática al instante al completar tu compra en VexMC.</div>
-              <a href="https://vex-mc.tebex.store/package/vexmc-vip" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar VIP — $3.50</a>
-            </div>
-          </article>
-
-          <!-- VIP+ -->
-          <article class="rank-card vip-plus">
-            <div>
-              <span class="rank-top-tag">Incluye Todo VIP + Mejoras</span>
-
-              <div class="rank-header-main">
-                <div class="rank-left">
-                  <div class="rank-badge-icon vip-plus-icon" aria-hidden="true">💎</div>
-                  <h3 class="rank-name">VIP+</h3>
-                </div>
-                <span class="rank-price">$5.50</span>
-              </div>
-
-              <p class="rank-summary">Escala con mayor capacidad de mascotas (hasta 4), 75 tiendas y más puntos de hogar.</p>
-
-              <div class="rank-sub">🐾 Mascotas</div>
-              <ul>
-                <li>Incluye los beneficios de mascotas de VIP y amplía tu capacidad hasta <strong>4 mascotas</strong>.</li>
-              </ul>
-
-              <div class="rank-sub">🏪 Tiendas &amp; Economía</div>
-              <ul>
-                <li>Hasta <strong>75 tiendas</strong> activas con <strong>0% impuestos</strong>.</li>
-              </ul>
-
-              <div class="rank-sub">⚡ Comandos y Ventajas VIP+</div>
-              <ul>
-                <li>Acceso prioritario y todos los beneficios de VIP.</li>
-                <li>Acceso a <code>/kit vip+</code> y hasta <strong>3</strong> <code>/sethome</code>.</li>
-              </ul>
-            </div>
-
-            <div>
-              <div class="instant-box">Entrega automática al instante al completar tu compra en VexMC.</div>
-              <a href="https://vex-mc.tebex.store/package/vexmc-vipplus" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar VIP+ — $5.50</a>
-            </div>
-          </article>
-
-          <!-- MVP -->
-          <article class="rank-card mvp">
-            <div>
-              <span class="rank-top-tag">★ Favorito de la Comunidad</span>
-
-              <div class="rank-header-main">
-                <div class="rank-left">
-                  <div class="rank-badge-icon mvp-icon" aria-hidden="true">🔮</div>
-                  <h3 class="rank-name">MVP</h3>
-                </div>
-                <span class="rank-price">$7.50</span>
-              </div>
-
-              <p class="rank-summary">Lleva tu Enderchest portátil, domina el mercado con 100 tiendas y amplía tu plantel hasta 6 mascotas.</p>
-
-              <div class="rank-sub">🐾 Mascotas</div>
-              <ul>
-                <li>Incluye VIP y VIP+ completos y amplía tu capacidad hasta <strong>6 mascotas</strong>.</li>
-              </ul>
-
-              <div class="rank-sub">🏪 Tiendas &amp; Economía</div>
-              <ul>
-                <li>Hasta <strong>100 tiendas</strong> con <strong>0% impuestos</strong>.</li>
-              </ul>
-
-              <div class="rank-sub">⚡ Comandos y Ventajas MVP</div>
-              <ul>
-                <li>Acceso prioritario y todo lo de VIP y VIP+.</li>
-                <li>Acceso a <code>/kit mvp</code> y <code>/enderchest</code> desde cualquier lugar.</li>
-              </ul>
-            </div>
-
-            <div>
-              <div class="instant-box">Entrega automática al instante al completar tu compra en VexMC.</div>
-              <a href="https://vex-mc.tebex.store/package/vexmc-mvp" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar MVP — $7.50</a>
-            </div>
-          </article>
-
-          <!-- VEX -->
-          <article class="rank-card vex">
-            <div>
-              <span class="rank-top-tag">👑 Rango Máximo VexMC</span>
-
-              <div class="rank-header-main">
-                <div class="rank-left">
-                  <div class="rank-badge-icon vex-icon" aria-hidden="true">⚡</div>
-                  <h3 class="rank-name">VEX</h3>
-                </div>
-                <span class="rank-price">$11.50</span>
-              </div>
-
-              <p class="rank-summary">El poder definitivo de VexMC: hasta <strong>10 mascotas</strong>, vuelo, reparación, 150 tiendas y beneficios completos.</p>
-
-              <div class="rank-sub">🐾 Mascotas (Hasta 10)</div>
-              <ul>
-                <li>Capacidad máxima del servidor: ten y gestiona hasta <strong>10 mascotas</strong>.</li>
-              </ul>
-
-              <div class="rank-sub">🏪 Imperio Comercial &amp; Protecciones</div>
-              <ul>
-                <li>Hasta <strong>150 tiendas</strong> con <strong>0% impuestos</strong>.</li>
-                <li>Zonas seguras con bloques de protección (sin PvP, anti-explosiones y control de <code>/sethome</code>).</li>
-              </ul>
-
-              <div class="rank-sub">⚡ Comandos y Poder VEX</div>
-              <ul>
-                <li>Acceso prioritario con el servidor lleno y todo lo de VIP, VIP+ y MVP.</li>
-                <li>Acceso a <code>/kit vex</code> y hasta <strong>5</strong> <code>/sethome</code>.</li>
-                <li>Comandos exclusivos: <code>/fly</code>, <code>/repair</code>, <code>/anvil</code>, <code>/time set</code> y <code>/build</code>.</li>
-              </ul>
-            </div>
-
-            <div>
-              <div class="instant-box">Entrega automática al instante • ¡El rango más completo de todo VexMC!</div>
-              <a href="https://vex-mc.tebex.store/package/vexmc-vex" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar VEX — $11.50</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- SECCIÓN DE MASCOTAS -->
-      <section id="mascotas">
-        <div class="section-title">
-          <h2>🐾 Sistema de Mascotas</h2>
-          <p>Entrena, sube de nivel hasta 100, elige skilltree y lleva a tus compañeras de combate en Survival PvP</p>
-        </div>
-
-        <div class="pets-grid">
-          <div class="pet-tier-card">
-            <div class="pet-tier-top">
-              <h3>💚 Tier VIP</h3>
-              <span class="pet-limit-pill">Hasta 2 Mascotas</span>
-            </div>
-            <p style="font-size: 13px; color: #cbd5e1;">Tus primeros compañeros con nombre a color, alimentación automática desde inventario y apoyo en combate.</p>
-            <div class="pet-list-badges">
-              <span class="pet-pill">✦ Hasta 2 Mascotas</span>
-            </div>
-          </div>
-
-          <div class="pet-tier-card">
-            <div class="pet-tier-top">
-              <h3>💎 Tier VIP+</h3>
-              <span class="pet-limit-pill">Hasta 4 Mascotas</span>
-            </div>
-            <p style="font-size: 13px; color: #cbd5e1;">Amplía tu plantel hasta 4 mascotas para alternar según tu estilo de juego y exploración.</p>
-            <div class="pet-list-badges">
-              <span class="pet-pill">✦ Hasta 4 Mascotas</span>
-            </div>
-          </div>
-
-          <div class="pet-tier-card">
-            <div class="pet-tier-top">
-              <h3>🔮 Tier MVP</h3>
-              <span class="pet-limit-pill">Hasta 6 Mascotas</span>
-            </div>
-            <p style="font-size: 13px; color: #cbd5e1;">Mayor variedad de compañeras con progresión por niveles y árboles de habilidad.</p>
-            <div class="pet-list-badges">
-              <span class="pet-pill">✦ Hasta 6 Mascotas</span>
-            </div>
-          </div>
-
-          <div class="pet-tier-card vex-pets">
-            <div class="pet-tier-top">
-              <h3>⚡ Tier VEX (Máximo)</h3>
-              <span class="pet-limit-pill">Hasta 10 Mascotas</span>
-            </div>
-            <p style="font-size: 13px; color: #cbd5e1;">Tope máximo del rango VEX: guarda y utiliza hasta <strong>10 mascotas</strong> en tu almacén personal.</p>
-            <div class="pet-list-badges">
-              <span class="pet-pill">✦ Hasta 10 Mascotas</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECCIÓN DE ESENCIAS Y TIENDA DE PICOS EXCLUSIVOS -->
-      <section id="esencias">
-        <div class="section-title">
-          <h2>🔮 Sistema de Esencias &amp; Tienda Exclusiva</h2>
-          <p>Consigue Esencias en el servidor para canjear herramientas forjadas únicas en la Tienda de Esencias</p>
-        </div>
-
-        <div class="essences-showcase">
-          <div class="essences-intro">
-            <div>
-              <h3>✦ Forja de Picos con Poder de Esencias</h3>
-              <p>
-                Las <strong>Esencias</strong> son la moneda especial de progresión en Survival PvP. Úsalas en su tienda propia dentro del servidor (accesible también desde <code>/ayuda</code>) para obtener picos de Netherite modificados que no existen en el juego vanilla.
-              </p>
-            </div>
-            <div class="essence-badge-cmd">Menú en juego: /ayuda → Esencias</div>
-          </div>
-
-          <div class="picks-grid">
-            <!-- Pico Rompe-Spawners -->
-            <article class="pick-card spawner-pick">
-              <div>
-                <div class="pick-header">
-                  <h4 class="pick-title">✦ Pico Rompe-Spawners</h4>
-                  <span class="pick-tag">6 Usos</span>
-                </div>
-                <p class="pick-desc">Forjado con el poder concentrado de las Esencias para extraer generadores intactos.</p>
-                <ul class="pick-stats">
-                  <li>Permite picar y recuperar <strong>Spawners</strong> conservando el tipo de mob.</li>
-                  <li>Contador dinámico en el lore: <strong>6 usos</strong> por herramienta.</li>
-                  <li>Encantamientos: Eficiencia V, Irrompibilidad III y Toque de Seda.</li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- Pico Perforador 3x3 -->
-            <article class="pick-card drill-pick">
-              <div>
-                <div class="pick-header">
-                  <h4 class="pick-title">✦ Pico Perforador 3x3</h4>
-                  <span class="pick-tag">Área 3x3</span>
-                </div>
-                <p class="pick-desc">Abre túneles y zonas de minería en área 3x3 como si la roca fuera mantequilla.</p>
-                <ul class="pick-stats">
-                  <li>Mina en área <strong>3x3</strong> según tu dirección de mirada (horizontal o vertical).</li>
-                  <li>Protección inteligente: no rompe cofres, barriles, shulkers, spawners ni carteles.</li>
-                  <li>Encantamientos: Eficiencia V e Irrompibilidad III.</li>
-                </ul>
-              </div>
-            </article>
-
-            <!-- Pico del Vacío -->
-            <article class="pick-card void-pick">
-              <div>
-                <div class="pick-header">
-                  <h4 class="pick-title">✦ Pico del Vacío</h4>
-                  <span class="pick-tag">Élite</span>
-                </div>
-                <p class="pick-desc">Nacido del vacío entre dimensiones para maximizar tus drops de minerales.</p>
-                <ul class="pick-stats">
-                  <li>Encantamientos superiores al límite vanilla: <strong>Eficiencia VI + Fortuna IV</strong>.</li>
-                  <li>Incluye Irrompibilidad III y Reparación (Mending).</li>
-                  <li>Ideal para farmeo intensivo y economía de tiendas.</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- MODOS Y PROTECCIONES -->
-      <section id="modos">
-        <div class="section-title">
-          <h2>Ecosistema de Survival PvP</h2>
-          <p>Todo conectado para que construyas, comercies y compitas sin límites</p>
-        </div>
-
-        <div class="modes-grid">
-          <div class="mode-box">
-            <h3>🛡️ 12 Bloques de Protección</h3>
-            <p>Protege tu base al instante: zonas seguras <strong>sin PvP</strong>, <strong>anti-explosiones</strong> contra creepers/TNT y bloqueo de <code>/sethome</code> a jugadores sin permiso.</p>
-          </div>
-
-          <div class="mode-box">
-            <h3>🏪 Zona Comercial &amp; Tiendas</h3>
-            <p>Coloca tu piedra de protección en la Zona Comercial y monta tus tiendas con <strong>0% impuestos</strong> y carteles de alto contraste.</p>
-          </div>
-
-          <div class="mode-box">
-            <h3>⚔️ Arenas Vex &amp; Hordas</h3>
-            <p>Entra a duelos rápidos en Arenas Vex o participa en oleadas y eventos especiales para ganar recompensas y Esencias.</p>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- =========================================================
-       PÁGINA 2: SKYBLOCK & CRATES
-       ========================================================= -->
-  <div id="page-skyblock" class="page-view">
-    <main class="container">
-      <section class="store-banner skyblock-theme">
-        <div class="banner-tag">VexMC • Modalidad SkyBlock</div>
-        <h1>🏝️ VEX MC • SKYBLOCK</h1>
-        <p class="banner-lead">
-          Construye tu isla desde cero, automatiza generadores y acelera tu progreso con nuestras <strong>3 Crates oficiales de SkyBlock</strong>: <strong>Crate Voto</strong>, <strong>Crate Mítica</strong> y <strong>Crate VEX</strong>. Entrega instantánea de llaves en tu inventario.
-        </p>
-
-        <div class="banner-meta">
-          <div class="ip-box" onclick="copiarIP('ip-status-2')" title="Haz clic para copiar la IP">
-            <span class="ip-text">IP: mc.vexmc.site</span>
-            <span class="ip-tag" id="ip-status-2">COPIAR IP</span>
-          </div>
-          <div class="port-pill">Puerto Bedrock: <strong>26383</strong></div>
-        </div>
-
-        <div class="banner-actions">
-          <a href="#crates-skyblock" class="btn-primary">
-            🔑 Comprar llaves
-          </a>
-          <button class="btn-secondary" onclick="cambiarPagina('survival')">
-            ⚔️ Volver a Survival PvP (Rangos &amp; Esencias)
-          </button>
-        </div>
-      </section>
-
-      <div class="quick-buy">
-        <h2>🔑 ¿CÓMO USAR TUS LLAVES EN SKYBLOCK?</h2>
-        <p class="quick-steps">
-          1. Elige tus llaves escribiendo tu nick exacto de Java o Bedrock (con punto si eres Bedrock). • 2. Recibe las llaves al instante en SkyBlock. • 3. Ve al <strong>spawn</strong> y cámbialas en la zona de crates.
-        </p>
-        <p class="quick-note">
-          Asegúrate de tener espacio libre en tu inventario antes de reclamar o cambiar tus llaves en el spawn.
-        </p>
+      <div class="banner-actions">
+        <button class="btn-primary" onclick="irASeccion('rangos')">👑 Ver rangos</button>
+        <button class="btn-secondary" onclick="irASeccion('tamano')">📏 Cambia tu tamaño</button>
       </div>
 
-      <section id="crates-skyblock">
-        <div class="section-title">
-          <h2>🎁 Las 3 Crates Oficiales de SkyBlock</h2>
-          <p>Desde recompensas diarias de arranque hasta spawners y equipamiento de alto nivel para dominar el top de islas</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>4 rangos</strong><span>VIP, VIP+, MVP y VEX</span></div>
+        <div class="hero-stat"><strong>0% impuestos</strong><span>en tus tiendas de Eventos</span></div>
+        <div class="hero-stat"><strong>5 tamaños</strong><span>de mini a gigante</span></div>
+        <div class="hero-stat"><strong>Java + Bedrock</strong><span>juega desde donde quieras</span></div>
+      </div>
+    </section>
+
+    <div class="quick-buy reveal">
+      <h2>⚡ COMPRA RÁPIDA EN VEXMC</h2>
+      <p class="quick-steps">
+        1. Selecciona el rango que deseas y escribe tu nick exacto (con punto si juegas desde Bedrock). • 2. Completa tu pago de forma segura. • 3. Tus ventajas y tiendas en eventos se activan al instante.
+      </p>
+      <p class="quick-note">
+        ¿Dudas con tu entrega o quieres pagar por transferencia en México? Abre ticket en nuestro Discord.
+      </p>
+    </div>
+
+    <!-- RANGOS VIP A VEX -->
+    <section id="rangos">
+      <div class="section-title reveal">
+        <h2>Rangos de Survival PvP</h2>
+        <p>Ventajas completas en Survival PvP, Zona de Tiendas en Eventos, Mascotas, Esencias y cambio de tamaño</p>
+      </div>
+
+      <div class="ranks-grid">
+        <!-- VIP -->
+        <article class="rank-card vip reveal">
+          <div>
+            <span class="rank-top-tag">VexMC • Escalón Inicial</span>
+
+            <div class="rank-header-main">
+              <div class="rank-left">
+                <div class="rank-badge-icon vip-icon" aria-hidden="true">💚</div>
+                <h3 class="rank-name">VIP</h3>
+              </div>
+              <span class="rank-price">$3.50</span>
+            </div>
+
+            <p class="rank-summary">Arranca con ventaja en Survival PvP, tus primeras mascotas, el doble de tiendas en Eventos y tu primer cambio de tamaño.</p>
+
+            <div class="rank-sub">🐾 Mascotas</div>
+            <ul>
+              <li>Desbloquea hasta <strong>2 mascotas</strong> en el servidor y personaliza su nombre con colores usando códigos <code>&amp;</code>.</li>
+            </ul>
+
+            <div class="rank-sub">🏪 Tiendas &amp; Economía</div>
+            <ul>
+              <li>Hasta <strong>50 tiendas</strong> en la Zona Comercial de Eventos (el doble que un jugador base) con <strong>0% impuestos</strong>.</li>
+            </ul>
+
+            <div class="rank-sub">📏 Cambio de tamaño</div>
+            <div class="size-chip-row"><span class="size-chip">/mediano</span><span class="size-chip">/normal</span></div>
+            <ul>
+              <li>Ajusta tu escala entre <strong>0.8 y 1.2</strong> con <code>/escala</code>.</li>
+            </ul>
+
+            <div class="rank-sub">⚡ Comandos y Ventajas VIP</div>
+            <ul>
+              <li>Acceso prioritario con el servidor lleno.</li>
+              <li>Kit exclusivo <code>/kit vip</code> y hasta <strong>2</strong> <code>/sethome</code>.</li>
+              <li><code>/back</code> al morir, <code>/hat</code>, <code>/workbench</code> y <code>/warp</code> sin espera.</li>
+              <li>Escribe con colores y formatos (<code>&amp;</code>) en chat y carteles.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="instant-box">Entrega automática al instante al completar tu compra en VexMC.</div>
+            <a href="https://vex-mc.tebex.store/package/vexmc-vip" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar VIP — $3.50</a>
+          </div>
+        </article>
+
+        <!-- VIP+ -->
+        <article class="rank-card vip-plus reveal">
+          <div>
+            <span class="rank-top-tag">Incluye Todo VIP + Mejoras</span>
+
+            <div class="rank-header-main">
+              <div class="rank-left">
+                <div class="rank-badge-icon vip-plus-icon" aria-hidden="true">💎</div>
+                <h3 class="rank-name">VIP+</h3>
+              </div>
+              <span class="rank-price">$5.50</span>
+            </div>
+
+            <p class="rank-summary">Escala con mayor capacidad de mascotas, 75 tiendas en Eventos, más puntos de hogar y más tamaños.</p>
+
+            <div class="rank-sub">🐾 Mascotas</div>
+            <ul>
+              <li>Incluye los beneficios de mascotas de VIP y amplía tu capacidad hasta <strong>4 mascotas</strong>.</li>
+            </ul>
+
+            <div class="rank-sub">🏪 Tiendas &amp; Economía</div>
+            <ul>
+              <li>Hasta <strong>75 tiendas</strong> activas en el mundo de Eventos con <strong>0% impuestos</strong>.</li>
+            </ul>
+
+            <div class="rank-sub">📏 Cambio de tamaño</div>
+            <div class="size-chip-row"><span class="size-chip">/pequeño</span><span class="size-chip">/mediano</span><span class="size-chip">/grande</span></div>
+            <ul>
+              <li>Todo lo de VIP y escala libre entre <strong>0.6 y 1.5</strong> con <code>/escala</code>.</li>
+            </ul>
+
+            <div class="rank-sub">⚡ Comandos y Ventajas VIP+</div>
+            <ul>
+              <li>Acceso prioritario y todos los beneficios de VIP.</li>
+              <li>Acceso a <code>/kit vip+</code> y hasta <strong>3</strong> <code>/sethome</code>.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="instant-box">Entrega automática al instante al completar tu compra en VexMC.</div>
+            <a href="https://vex-mc.tebex.store/package/vexmc-vipplus" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar VIP+ — $5.50</a>
+          </div>
+        </article>
+
+        <!-- MVP -->
+        <article class="rank-card mvp reveal">
+          <div>
+            <span class="rank-top-tag">★ Favorito de la Comunidad</span>
+
+            <div class="rank-header-main">
+              <div class="rank-left">
+                <div class="rank-badge-icon mvp-icon" aria-hidden="true">🔮</div>
+                <h3 class="rank-name">MVP</h3>
+              </div>
+              <span class="rank-price">$7.50</span>
+            </div>
+
+            <p class="rank-summary">Lleva tu Enderchest portátil, domina el mercado con 100 tiendas, amplía tu plantel de mascotas y hazte gigante.</p>
+
+            <div class="rank-sub">🐾 Mascotas</div>
+            <ul>
+              <li>Incluye VIP y VIP+ completos y amplía tu capacidad hasta <strong>6 mascotas</strong>.</li>
+            </ul>
+
+            <div class="rank-sub">🏪 Tiendas &amp; Economía</div>
+            <ul>
+              <li>Hasta <strong>100 tiendas</strong> en Eventos con <strong>0% impuestos</strong>.</li>
+            </ul>
+
+            <div class="rank-sub">📏 Cambio de tamaño</div>
+            <div class="size-chip-row"><span class="size-chip">/pequeño</span><span class="size-chip">/mediano</span><span class="size-chip">/grande</span><span class="size-chip">/gigante</span></div>
+            <ul>
+              <li>Escala libre entre <strong>0.4 y 2.0</strong> y tamaño sorpresa con <code>/escala random</code>.</li>
+            </ul>
+
+            <div class="rank-sub">⚡ Comandos y Ventajas MVP</div>
+            <ul>
+              <li>Acceso prioritario y todo lo de VIP y VIP+.</li>
+              <li>Acceso a <code>/kit mvp</code> y <code>/enderchest</code> desde cualquier lugar.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="instant-box">Entrega automática al instante al completar tu compra en VexMC.</div>
+            <a href="https://vex-mc.tebex.store/package/vexmc-mvp" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar MVP — $7.50</a>
+          </div>
+        </article>
+
+        <!-- VEX -->
+        <article class="rank-card vex reveal">
+          <div>
+            <span class="rank-top-tag">👑 Rango Máximo VexMC</span>
+
+            <div class="rank-header-main">
+              <div class="rank-left">
+                <div class="rank-badge-icon vex-icon" aria-hidden="true">⚡</div>
+                <h3 class="rank-name">VEX</h3>
+              </div>
+              <span class="rank-price">$11.50</span>
+            </div>
+
+            <p class="rank-summary">El poder definitivo de VexMC: hasta <strong>10 mascotas</strong>, vuelo, reparación, 150 tiendas, el mayor rango de tamaños y beneficios completos.</p>
+
+            <div class="rank-sub">🐾 Mascotas (Hasta 10)</div>
+            <ul>
+              <li>Capacidad máxima del servidor: ten y gestiona hasta <strong>10 mascotas</strong>.</li>
+            </ul>
+
+            <div class="rank-sub">🏪 Imperio Comercial &amp; Protecciones</div>
+            <ul>
+              <li>Hasta <strong>150 tiendas</strong> en el mundo de Eventos con <strong>0% impuestos</strong>.</li>
+              <li>Zonas seguras con bloques de protección (sin PvP, anti-explosiones y control de <code>/sethome</code>).</li>
+            </ul>
+
+            <div class="rank-sub">📏 Cambio de tamaño</div>
+            <div class="size-chip-row"><span class="size-chip">/pequeño</span><span class="size-chip">/mediano</span><span class="size-chip">/grande</span><span class="size-chip">/gigante</span></div>
+            <ul>
+              <li>Escala libre entre <strong>0.1 y 3.0</strong>, <strong>sin tiempo de espera</strong>, <code>/escala random</code> y poder de cambiar el tamaño de otros jugadores.</li>
+            </ul>
+
+            <div class="rank-sub">⚡ Comandos y Poder VEX</div>
+            <ul>
+              <li>Acceso prioritario con el servidor lleno y todo lo de VIP, VIP+ y MVP.</li>
+              <li>Acceso a <code>/kit vex</code> y hasta <strong>5</strong> <code>/sethome</code>.</li>
+              <li>Comandos exclusivos: <code>/fly</code>, <code>/repair</code>, <code>/anvil</code>, <code>/time set</code> y <code>/build</code>.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="instant-box">Entrega automática al instante • ¡El rango más completo de todo VexMC!</div>
+            <a href="https://vex-mc.tebex.store/package/vexmc-vex" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar VEX — $11.50</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- COMPARATIVA -->
+    <section id="comparativa">
+      <div class="section-title reveal">
+        <h2>Compara los rangos</h2>
+        <p>Todo lo que incluye cada rango, de un vistazo</p>
+      </div>
+
+      <div class="compare-wrap reveal">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>Ventaja</th>
+              <th class="c-vip">VIP</th>
+              <th class="c-vipp">VIP+</th>
+              <th class="c-mvp">MVP</th>
+              <th class="c-vex">VEX</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Precio</td><td>$3.50</td><td>$5.50</td><td>$7.50</td><td>$11.50</td></tr>
+            <tr><td>Mascotas</td><td>2</td><td>4</td><td>6</td><td>10</td></tr>
+            <tr><td>Tiendas en Eventos (0% impuestos)</td><td>50</td><td>75</td><td>100</td><td>150</td></tr>
+            <tr><td><code>/sethome</code></td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+            <tr><td>Kit del rango</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Tamaños fijos (<code>/mediano</code>, <code>/grande</code>…)</td><td>1</td><td>3</td><td>4</td><td>4</td></tr>
+            <tr><td>Rango de <code>/escala</code></td><td>0.8 – 1.2</td><td>0.6 – 1.5</td><td>0.4 – 2.0</td><td>0.1 – 3.0</td></tr>
+            <tr><td>Espera entre cambios de tamaño</td><td>60 s</td><td>30 s</td><td>10 s</td><td>Sin espera</td></tr>
+            <tr><td><code>/escala random</code></td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td>Cambiar el tamaño de otros</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+            <tr><td><code>/enderchest</code> portátil</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><td><code>/fly</code>, <code>/repair</code>, <code>/anvil</code></td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAMAÑO -->
+    <section id="tamano">
+      <div class="section-title reveal">
+        <h2>📏 Cambia tu tamaño</h2>
+        <p>Los rangos de VexMC pueden encogerse o crecer dentro del juego. Elige un tamaño con un solo comando y vuelve a la normalidad cuando quieras con <code>/normal</code>.</p>
+      </div>
+
+      <div class="size-showcase reveal">
+        <div class="size-stage">
+          <div class="size-item">
+            <svg class="fig" viewBox="0 0 16 32" style="--h:0.5;--body:#1478a0;--acc:#00e5ff"><use href="#blocky"/></svg>
+            <div class="size-pad" style="--acc:#00e5ff"></div>
+            <div class="size-cmd" style="--acc:#00e5ff">/pequeño</div>
+            <div class="size-scale">x0.5</div>
+          </div>
+          <div class="size-item">
+            <svg class="fig" viewBox="0 0 16 32" style="--h:0.75;--body:#2c50aa;--acc:#5aaaff"><use href="#blocky"/></svg>
+            <div class="size-pad" style="--acc:#5aaaff"></div>
+            <div class="size-cmd" style="--acc:#5aaaff">/mediano</div>
+            <div class="size-scale">x0.75</div>
+          </div>
+          <div class="size-item">
+            <svg class="fig" viewBox="0 0 16 32" style="--h:1;--body:#5a32a0;--acc:#b05cff"><use href="#blocky"/></svg>
+            <div class="size-pad" style="--acc:#b05cff"></div>
+            <div class="size-cmd" style="--acc:#b05cff">/normal</div>
+            <div class="size-scale">x1 • para todos</div>
+          </div>
+          <div class="size-item">
+            <svg class="fig" viewBox="0 0 16 32" style="--h:1.4;--body:#962890;--acc:#ff5adc"><use href="#blocky"/></svg>
+            <div class="size-pad" style="--acc:#ff5adc"></div>
+            <div class="size-cmd" style="--acc:#ff5adc">/grande</div>
+            <div class="size-scale">x1.4</div>
+          </div>
+          <div class="size-item">
+            <svg class="fig" viewBox="0 0 16 32" style="--h:2;--body:#aa5f1e;--acc:#ffaa3c"><use href="#blocky"/></svg>
+            <div class="size-pad" style="--acc:#ffaa3c"></div>
+            <div class="size-cmd" style="--acc:#ffaa3c">/gigante</div>
+            <div class="size-scale">x2</div>
+          </div>
         </div>
 
-        <div class="crates-grid">
-          <!-- CRATE VOTO -->
-          <article class="crate-card voto">
-            <div>
-              <span class="rank-top-tag" style="color: #86efac; background: rgba(74, 222, 128, 0.16);">Crate Inicial • Impulso Diario</span>
+        <div class="size-rules">
+          <div class="size-rule"><b>🎚️ Escala a tu medida</b>Con <code>/escala &lt;valor&gt;</code> eliges el número exacto dentro del rango de tu rango (por ejemplo <code>/escala 0.8</code>).</div>
+          <div class="size-rule"><b>🎲 Tamaño sorpresa</b>MVP y VEX tienen <code>/escala random</code> para un tamaño aleatorio dentro de su rango.</div>
+          <div class="size-rule"><b>⚔️ Juego limpio</b>No puedes cambiar de tamaño justo después de pelear contra otro jugador, para que nadie se aproveche en el PvP.</div>
+          <div class="size-rule"><b>🔁 Siempre puedes volver</b><code>/normal</code> o <code>/escala reset</code> te regresan a tamaño normal al instante, sin espera.</div>
+        </div>
+      </div>
+    </section>
 
-              <div class="crate-header">
-                <div class="crate-title-wrap">
-                  <div class="crate-icon" aria-hidden="true">🌿</div>
-                  <div>
-                    <h3 class="crate-name">Crate Voto</h3>
-                    <div class="crate-subtag">Ideal para expandir tu isla</div>
-                  </div>
-                </div>
-                <span class="crate-price">$1.00</span>
+    <!-- MASCOTAS -->
+    <section id="mascotas">
+      <div class="section-title reveal">
+        <h2>🐾 Sistema de Mascotas</h2>
+        <p>Entrena, sube de nivel hasta 100, elige skilltree y lleva a tus compañeras de combate en Survival PvP</p>
+      </div>
+
+      <div class="pets-grid">
+        <div class="pet-tier-card reveal">
+          <div class="pet-tier-top">
+            <h3>💚 Tier VIP</h3>
+            <span class="pet-limit-pill">Hasta 2 Mascotas</span>
+          </div>
+          <p>Tu primer compañero con nombre a color, alimentación automática desde inventario y apoyo en combate.</p>
+          <div class="pet-list-badges"><span class="pet-pill">✦ Hasta 2 Mascotas</span></div>
+        </div>
+
+        <div class="pet-tier-card reveal">
+          <div class="pet-tier-top">
+            <h3>💎 Tier VIP+</h3>
+            <span class="pet-limit-pill">Hasta 4 Mascotas</span>
+          </div>
+          <p>Amplía tu plantel hasta 4 mascotas para alternar según tu estilo de juego y exploración.</p>
+          <div class="pet-list-badges"><span class="pet-pill">✦ Hasta 4 Mascotas</span></div>
+        </div>
+
+        <div class="pet-tier-card reveal">
+          <div class="pet-tier-top">
+            <h3>🔮 Tier MVP</h3>
+            <span class="pet-limit-pill">Hasta 6 Mascotas</span>
+          </div>
+          <p>Mayor variedad de compañeras con progresión por niveles y árboles de habilidad.</p>
+          <div class="pet-list-badges"><span class="pet-pill">✦ Hasta 6 Mascotas</span></div>
+        </div>
+
+        <div class="pet-tier-card vex-pets reveal">
+          <div class="pet-tier-top">
+            <h3>⚡ Tier VEX (Máximo)</h3>
+            <span class="pet-limit-pill">Hasta 10 Mascotas</span>
+          </div>
+          <p>Tope máximo del rango VEX: guarda y utiliza hasta <strong>10 mascotas</strong> en tu almacén personal.</p>
+          <div class="pet-list-badges"><span class="pet-pill">✦ Hasta 10 Mascotas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESENCIAS -->
+    <section id="esencias">
+      <div class="section-title reveal">
+        <h2>🔮 Sistema de Esencias &amp; Tienda Exclusiva</h2>
+        <p>Consigue Esencias en el servidor para canjear herramientas forjadas únicas en la Tienda de Esencias</p>
+      </div>
+
+      <div class="essences-showcase reveal">
+        <div class="essences-intro">
+          <div>
+            <h3>✦ Forja de Picos con Poder de Esencias</h3>
+            <p>
+              Las <strong>Esencias</strong> son la moneda especial de progresión en Survival PvP. Úsalas en su tienda propia dentro del servidor (accesible también desde <code>/ayuda</code>) para obtener picos de Netherite modificados que no existen en el juego vanilla.
+            </p>
+          </div>
+          <div class="essence-badge-cmd">Menú en juego: /ayuda → Esencias</div>
+        </div>
+
+        <div class="picks-grid">
+          <article class="pick-card spawner-pick">
+            <div>
+              <div class="pick-header">
+                <h4 class="pick-title">✦ Pico Rompe-Spawners</h4>
+                <span class="pick-tag">6 Usos</span>
               </div>
-
-              <p class="rank-summary">Consíguela votando diariamente por VexMC o adquiere packs de llaves para acelerar tus primeros cultivos y generadores.</p>
-
-              <div class="rank-sub">Recompensas Destacadas</div>
-              <ul class="crate-rewards">
-                <li>Bloques de construcción, tierra, arena y materiales esenciales de isla.</li>
-                <li>Semillas especiales, saplings y cubos de lava/agua para generadores.</li>
-                <li>Bolsas de dinero inicial y botellas de experiencia.</li>
-                <li>Herramientas encantadas básicas y probabilidad de llave Mítica.</li>
+              <p class="pick-desc">Forjado con el poder concentrado de las Esencias para extraer generadores intactos.</p>
+              <ul class="pick-stats">
+                <li>Permite picar y recuperar <strong>Spawners</strong> conservando el tipo de mob.</li>
+                <li>Contador dinámico en el lore: <strong>6 usos</strong> por herramienta.</li>
+                <li>Encantamientos: Eficiencia V, Irrompibilidad III y Toque de Seda.</li>
               </ul>
-            </div>
-
-            <div>
-              <div class="instant-box">Cámbiala en el <strong>spawn</strong> o consíguela gratis usando <code>/vote</code>.</div>
-              <a href="https://vex-mc.tebex.store/" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar llaves</a>
             </div>
           </article>
 
-          <!-- CRATE MÍTICA -->
-          <article class="crate-card mitica">
+          <article class="pick-card drill-pick">
             <div>
-              <span class="rank-top-tag" style="color: #fde047; background: rgba(250, 204, 21, 0.18);">★ Crate Avanzada • Gran Valor</span>
-
-              <div class="crate-header">
-                <div class="crate-title-wrap">
-                  <div class="crate-icon" aria-hidden="true">💠</div>
-                  <div>
-                    <h3 class="crate-name">Crate Mítica</h3>
-                    <div class="crate-subtag">Granjas, minerales y mejoras</div>
-                  </div>
-                </div>
-                <span class="crate-price">$2.50</span>
+              <div class="pick-header">
+                <h4 class="pick-title">✦ Pico Perforador 3x3</h4>
+                <span class="pick-tag">Área 3x3</span>
               </div>
-
-              <p class="rank-summary">Da un salto enorme en el nivel de tu isla con minerales valiosos, mejoras de generador y equipamiento encantado.</p>
-
-              <div class="rank-sub">Recompensas Destacadas</div>
-              <ul class="crate-rewards">
-                <li>Bloques de Diamante, Esmeralda, Oro y Hierro para subir nivel de isla.</li>
-                <li>Spawners básicos (Zombi, Esqueleto, Araña y Cerdo) para tus granjas.</li>
-                <li>Libros encantados avanzados, tolvas (hoppers) y cofres de almacenamiento.</li>
-                <li>Cheques de dinero medio y probabilidad de obtener una Crate VEX.</li>
+              <p class="pick-desc">Abre túneles y zonas de minería en área 3x3 como si la roca fuera mantequilla.</p>
+              <ul class="pick-stats">
+                <li>Mina en área <strong>3x3</strong> según tu dirección de mirada (horizontal o vertical).</li>
+                <li>Protección inteligente: no rompe cofres, barriles, shulkers, spawners ni carteles.</li>
+                <li>Encantamientos: Eficiencia V e Irrompibilidad III.</li>
               </ul>
-            </div>
-
-            <div>
-              <div class="instant-box">Cámbiala directamente en el <strong>spawn</strong> al instante.</div>
-              <a href="https://vex-mc.tebex.store/" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar llaves</a>
             </div>
           </article>
 
-          <!-- CRATE VEX -->
-          <article class="crate-card vex-crate">
+          <article class="pick-card void-pick">
             <div>
-              <span class="rank-top-tag" style="color: #f472b6; background: rgba(255, 20, 147, 0.18);">👑 Crate Suprema • Top Islas</span>
-
-              <div class="crate-header">
-                <div class="crate-title-wrap">
-                  <div class="crate-icon" aria-hidden="true">👑</div>
-                  <div>
-                    <h3 class="crate-name">Crate VEX</h3>
-                    <div class="crate-subtag">Recompensas Élite de SkyBlock</div>
-                  </div>
-                </div>
-                <span class="crate-price">$5.00</span>
+              <div class="pick-header">
+                <h4 class="pick-title">✦ Pico del Vacío</h4>
+                <span class="pick-tag">Élite</span>
               </div>
-
-              <p class="rank-summary">El cofre más poderoso de SkyBlock con los mejores spawners, ítems de Netherite, faros y multiplicadores de economía.</p>
-
-              <div class="rank-sub">Recompensas Destacadas</div>
-              <ul class="crate-rewards">
-                <li>Spawners de alto rendimiento (Gólem de Hierro, Blaze, Enderman y Bruja).</li>
-                <li>Armadura y herramientas de Netherite con encantamientos exclusivos.</li>
-                <li>Faros (Beacons), bloques de Netherite y potenciadores de isla.</li>
-                <li>Grandes cheques de dinero y cosméticos exclusivos de VexMC.</li>
+              <p class="pick-desc">Nacido del vacío entre dimensiones para maximizar tus drops de minerales.</p>
+              <ul class="pick-stats">
+                <li>Encantamientos superiores al límite vanilla: <strong>Eficiencia VI + Fortuna IV</strong>.</li>
+                <li>Incluye Irrompibilidad III y Reparación (Mending).</li>
+                <li>Ideal para farmeo intensivo y economía de tiendas.</li>
               </ul>
-            </div>
-
-            <div>
-              <div class="instant-box" style="border-left-color: var(--pink);">¡Cámbiala en el <strong>spawn</strong> y compite por el Top #1 de SkyBlock!</div>
-              <a href="https://vex-mc.tebex.store/" target="_blank" rel="noopener noreferrer" class="buy-btn">Comprar llaves</a>
             </div>
           </article>
         </div>
-      </section>
-    </main>
-  </div>
+      </div>
+    </section>
 
-  <!-- =========================================================
-       SECCIÓN COMÚN: MÉTODOS DE PAGO & CREADORES
-       ========================================================= -->
-  <div class="container">
+    <!-- ECOSISTEMA -->
+    <section id="modos">
+      <div class="section-title reveal">
+        <h2>Ecosistema de Survival PvP</h2>
+        <p>Todo conectado para que construyas, comercies y compitas sin límites</p>
+      </div>
+
+      <div class="modes-grid">
+        <div class="mode-box reveal">
+          <h3>🛡️ 12 Bloques de Protección</h3>
+          <p>Protege tu base al instante: zonas seguras <strong>sin PvP</strong>, <strong>anti-explosiones</strong> contra creepers/TNT y bloqueo de <code>/sethome</code> a jugadores sin permiso.</p>
+        </div>
+
+        <div class="mode-box reveal">
+          <h3>🏪 Zona Comercial en Eventos</h3>
+          <p>Coloca tu piedra de protección en el mundo de Eventos y monta tus tiendas con <strong>0% impuestos</strong> y carteles de alto contraste.</p>
+        </div>
+
+        <div class="mode-box reveal">
+          <h3>🎄 Eventos de jefes</h3>
+          <p>El staff invoca jefes gigantes en el mundo de Eventos y todo el que participa en equipo se lleva <strong>recompensas</strong>: Esencias, dinero y botín encantado.</p>
+        </div>
+
+        <div class="mode-box reveal">
+          <h3>⚔️ Arenas Vex &amp; Hordas</h3>
+          <p>Entra a duelos rápidos en Arenas Vex o participa en oleadas y eventos especiales para ganar recompensas y Esencias.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÉTODOS DE PAGO -->
     <section id="pagos">
-      <div class="section-title">
+      <div class="section-title reveal">
         <h2>Metodos de pago</h2>
-        <p>Opciones disponibles para adquirir tus rangos y llaves en VexMC</p>
+        <p>Opciones disponibles para adquirir tus rangos en VexMC</p>
       </div>
 
-      <div class="payments-panel">
+      <div class="payments-panel reveal">
         <div class="payments-grid">
           <div class="payment-group">
             <h3>💳 Tarjetas Bancarias</h3>
@@ -1615,7 +1373,7 @@
         </div>
 
         <div class="mexico-transfer-box">
-          🇲🇽 <strong>¿Eres de México?</strong> Aplica <strong>transferencia bancaria</strong>. Si deseas adquirir tu rango o llaves por este medio, comunícate directamente a nuestro <strong>Discord</strong> para recibir atención y los datos correspondientes.
+          🇲🇽 <strong>¿Eres de México?</strong> Aplica <strong>transferencia bancaria</strong>. Si deseas adquirir tu rango por este medio, comunícate directamente a nuestro <strong>Discord</strong> para recibir atención y los datos correspondientes.
         </div>
 
         <p class="payments-disclaimer">
@@ -1624,24 +1382,25 @@
       </div>
     </section>
 
-    <div class="creator-banner">
+    <div class="creator-banner reveal">
       <div>
         <h3>🎥 ¿Eres Creador de Contenido?</h3>
         <p>
-          Si grabas videos o haces directos en <strong>VexMC</strong> (Survival PvP o SkyBlock), únete a nuestro Discord y habla con el staff para postularte y armar colaboraciones.
+          Si grabas videos o haces directos en <strong>VexMC</strong> (Survival PvP), únete a nuestro Discord y habla con el staff para postularte y armar colaboraciones.
         </p>
       </div>
       <a href="https://discord.com/invite/SP7z9KWUA5" target="_blank" rel="noopener noreferrer" class="btn-primary">
         💬 Ir a Discord
       </a>
     </div>
-  </div>
+  </main>
 
   <footer>
     <p><strong>VexMC</strong> • IP: <strong>mc.vexmc.site</strong> • Puerto Bedrock: <strong>26383</strong></p>
     <p style="margin-top: 6px;">No estamos afiliados con Mojang AB ni Microsoft.</p>
   </footer>
 
+  <!-- Allays voladores (se conservan) -->
   <img
     src="https://static2.klipy.com/ii/c3a19a0b747a76e98651f2b9a3cca5ff/ab/b9/y9heSWKd.gif"
     alt="Allay VexMC 1"
@@ -1659,39 +1418,14 @@
   />
 
   <script>
-    function cambiarPagina(pagina) {
-      const pageSurvival = document.getElementById('page-survival');
-      const pageSkyblock = document.getElementById('page-skyblock');
-      const tabSurvival = document.getElementById('tab-survival');
-      const tabSkyblock = document.getElementById('tab-skyblock');
-
-      if (pagina === 'skyblock') {
-        pageSurvival.classList.remove('active');
-        pageSkyblock.classList.add('active');
-        tabSurvival.classList.remove('active');
-        tabSkyblock.classList.add('active-skyblock');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        pageSkyblock.classList.remove('active');
-        pageSurvival.classList.add('active');
-        tabSkyblock.classList.remove('active-skyblock');
-        tabSurvival.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }
-
-    function irASeccion(pagina, idSeccion) {
-      cambiarPagina(pagina);
-      setTimeout(() => {
-        const el = document.getElementById(idSeccion);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 60);
+    function irASeccion(idSeccion) {
+      const el = document.getElementById(idSeccion);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function copiarIP(badgeId) {
-      navigator.clipboard.writeText('mc.vexmc.site').then(() => {
+      const ip = 'mc.vexmc.site';
+      const marcar = () => {
         const badge = document.getElementById(badgeId);
         if (!badge) return;
         badge.textContent = '¡COPIADA!';
@@ -1702,8 +1436,29 @@
           badge.style.background = 'rgba(0, 229, 255, 0.18)';
           badge.style.color = '#00e5ff';
         }, 2000);
-      });
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ip).then(marcar).catch(() => {});
+      }
     }
+
+    // Revelar tarjetas al hacer scroll
+    (function () {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(el => el.classList.add('visible'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      items.forEach(el => io.observe(el));
+    })();
   </script>
 </body>
 </html>
