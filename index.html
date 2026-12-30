@@ -1514,5 +1514,73 @@
       items.forEach(el => io.observe(el));
     })();
   </script>
+  <!-- Checkout directo Tebex -->
+  <div id="vex-checkout-modal" style="display:none;position:fixed;inset:0;background:rgba(5,2,15,.82);z-index:9999;align-items:center;justify-content:center;padding:20px;">
+    <div style="background:#120826;border:1px solid #7c3aed;border-radius:16px;max-width:420px;width:100%;padding:28px;color:#f5f3ff;font-family:inherit;box-shadow:0 0 40px rgba(124,58,237,.45);">
+      <h3 id="vex-checkout-title" style="margin:0 0 8px;font-size:22px;">Comprar rango</h3>
+      <p style="margin:0 0 16px;color:#c4b5fd;font-size:14px;line-height:1.5;">Escribe tu nick exacto de Minecraft. Si juegas en Bedrock, con punto al inicio (ejemplo: <strong>.TuNick</strong>). Te mandamos directo al pago seguro de Tebex.</p>
+      <input id="vex-checkout-nick" type="text" placeholder="Tu nick exacto" autocomplete="off" style="width:100%;box-sizing:border-box;padding:13px 14px;border-radius:10px;border:1px solid #7c3aed;background:#0b0518;color:#fff;font-size:16px;outline:none;">
+      <p id="vex-checkout-error" style="display:none;color:#fca5a5;font-size:13px;margin:10px 0 0;"></p>
+      <button id="vex-checkout-go" style="width:100%;margin-top:16px;padding:14px;border:0;border-radius:10px;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;font-size:16px;font-weight:700;cursor:pointer;">Ir a pagar</button>
+      <button id="vex-checkout-cancel" style="width:100%;margin-top:10px;padding:11px;border:1px solid #4c1d95;border-radius:10px;background:transparent;color:#c4b5fd;font-size:14px;cursor:pointer;">Cancelar</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var TOKEN = '155m9-5eb1af05f15dccdc59cee11ab129b51876406a03';
+      var PACKAGES = { 'vexmc-vip': 7780027, 'vexmc-vipplus': 7780031, 'vexmc-mvp': 7780032, 'vexmc-vex': 7780033 };
+      var modal = document.getElementById('vex-checkout-modal');
+      var title = document.getElementById('vex-checkout-title');
+      var nickInput = document.getElementById('vex-checkout-nick');
+      var errorBox = document.getElementById('vex-checkout-error');
+      var goBtn = document.getElementById('vex-checkout-go');
+      var current = null;
+      function openModal(pkgId, label, fallback) {
+        current = { id: pkgId, fallback: fallback };
+        title.textContent = label;
+        errorBox.style.display = 'none';
+        goBtn.disabled = false; goBtn.textContent = 'Ir a pagar';
+        modal.style.display = 'flex';
+        setTimeout(function () { nickInput.focus(); }, 50);
+      }
+      function closeModal() { modal.style.display = 'none'; }
+      document.querySelectorAll('.buy-btn').forEach(function (btn) {
+        var m = (btn.getAttribute('href') || '').match(/package\/([a-z0-9-]+)/);
+        if (!m || !PACKAGES[m[1]]) return;
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          openModal(PACKAGES[m[1]], btn.textContent.trim(), btn.href);
+        });
+      });
+      document.getElementById('vex-checkout-cancel').addEventListener('click', closeModal);
+      modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      nickInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') goBtn.click(); });
+      goBtn.addEventListener('click', function () {
+        var nick = nickInput.value.trim();
+        if (!nick) { errorBox.textContent = 'Escribe tu nick exacto para continuar.'; errorBox.style.display = 'block'; return; }
+        goBtn.disabled = true; goBtn.textContent = 'Preparando pago…';
+        errorBox.style.display = 'none';
+        fetch('https://headless.tebex.io/api/accounts/' + TOKEN + '/baskets', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ complete_url: 'https://tienda.vexmc.site/', cancel_url: 'https://tienda.vexmc.site/', complete_auto_redirect: true, username: nick })
+        }).then(function (r) { return r.json(); }).then(function (b) {
+          var ident = b && b.data && b.data.ident;
+          if (!ident) throw new Error('basket');
+          return fetch('https://headless.tebex.io/api/baskets/' + ident + '/packages', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ package_id: current.id, quantity: 1 })
+          }).then(function (r) { return r.json(); }).then(function (b2) {
+            var link = b2 && b2.data && b2.data.links && b2.data.links.checkout;
+            window.location.href = link || ('https://pay.tebex.io/' + ident);
+          });
+        }).catch(function () {
+          goBtn.disabled = false; goBtn.textContent = 'Ir a pagar';
+          errorBox.textContent = 'No se pudo preparar el pago directo. Te mandamos a la página del rango en Tebex.';
+          errorBox.style.display = 'block';
+          setTimeout(function () { window.location.href = current.fallback; }, 1200);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
